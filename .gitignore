@@ -1,0 +1,8 @@
+Figures\
+.claude\
+/.claude
+/Figures
+__pycache__/
+*.py[cod]
+.DS_Store
+*.swp
