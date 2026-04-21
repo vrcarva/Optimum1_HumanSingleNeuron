@@ -2,6 +2,11 @@
 
 Analysis code and de-identified data for the study of single-unit and multi-unit responses to auditory deviants in the human brain, using the Optimum-1 multi-feature oddball paradigm.
 
+## Citation
+
+Vinícius Carvalho, Alejandro Nasimbera, Silvia Kochen, et al. Human single-neuron responses to multi-feature auditory deviants: Evidence from amygdala, hippocampus, insula, and auditory cortex. *Authorea*. December 06, 2025.  
+DOI: [10.22541/au.176502255.57701730/v1](https://doi.org/10.22541/au.176502255.57701730/v1)
+
 ## Repository Structure
 
 ```
@@ -55,6 +60,8 @@ Unit-level epoch analyses use **GLMs**. Population-level (ensemble) time-resolve
 - **Permutation tests**: 2000-5000 permutations, FDR alpha = 0.05
 
 ## Data
+
+De-identified data are available on OSF: [https://osf.io/exj6r/](https://osf.io/exj6r/)
 
 ### De-identified Data Format
 Each participant file (`P01_analysis.mat`) contains:
