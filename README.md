@@ -14,13 +14,66 @@ DOI: [10.22541/au.176502255.57701730/v1](https://doi.org/10.22541/au.176502255.5
 ├── plot_combined_SDF_raster_mmn.py  # Standalone SDF + raster plot generator (Figs 2, 8–9)
 ├── MMN_funcs.py                     # Helper functions (SDF building, GLM fitting, etc.)
 ├── MMN_stathelp.py                  # Nonparametric statistics (permutation tests, FDR)
-├── Optimum1_ProcessedData/          # De-identified data (not in repo; see Data section)
+├── Optimum1_ProcessedData/          # De-identified data (download from OSF; see Data section)
 │   ├── Session1/
 │   │   ├── SDFs/                    # P01_analysis.mat, P02_analysis.mat, ...
 │   │   └── FRTabs/                  # P01_FRtable.mat, P01_FRtable.csv, ...
 │   ├── Session2/
 │   └── Session3/
-└── README.md
+└── Figures/                         # Precomputed model outputs (download from OSF; also created by a full run)
+    └── Session123/
+        ├── OutlierInfo/             # Per-subject outlier trial indices (.pkl), by session
+        ├── EpochUnitAnalysis_SDF/   # Epoch GLM results
+        │   └── GLM_NormRAgaussian_identity/minFR1/
+        │       ├── combined/        # epoch_results.pkl, epoch_summary_table.csv, fisher_results.csv
+        │       ├── category/
+        │       └── individual/
+        ├── LME_timeresolved_smoothminFR1/       # Time-resolved LME, all units
+        │   ├── combined/            # results_{Region}_NormRA.pkl  (Amy, HPC, TTG, Ins)
+        │   └── CAT+IND/
+        ├── LME_timeresolved_SU_smoothminFR1/    # Time-resolved LME, single units only
+        │   ├── combined/            # results_{Region}_NormRA.pkl  (Amy, HPC)
+        │   └── CAT+IND/
+        ├── LME_timeresolved_MU_smoothminFR1/    # Time-resolved LME, multi-units only
+        │   ├── combined/
+        │   └── CAT+IND/
+        └── Carryover_Pairwise_LME_timeresolved_smooth_minFR1/
+            ├── category/            # pairwise_results_{Region}_NormRA.pkl
+            └── individual/
+```
+
+## Usage
+
+### Option A — Regenerate figures from precomputed outputs (fast)
+
+This skips the expensive GLM/LME fitting (which can take several hours) and loads pre-saved results directly.
+
+1. Download both `Optimum1_ProcessedData/` and `Figures/` from OSF ([https://osf.io/exj6r/](https://osf.io/exj6r/)) and place them next to the scripts.
+2. Open `MMN_MSfigs.py` and confirm the load flags are set to `True` (they are by default):
+   ```python
+   loadResultsEpoch = True   # ~line 2134 — skips epoch GLM fitting
+   # loadResults=True is the default in each run_mmn_glm_analysis / run_carryover_pairwise_analysis call
+   ```
+3. Run cells sequentially in Spyder or VS Code. The data loading section (building SDF DataFrames from the `.mat` files) still runs as normal; only the model-fitting steps are skipped.
+
+### Option B — Full reanalysis from scratch
+
+1. Download `Optimum1_ProcessedData/` from OSF and set the data path:
+   ```python
+   dataPath = Path('./Optimum1_ProcessedData')
+   ```
+2. Set all load flags to `False`:
+   ```python
+   loadResultsEpoch = False   # ~line 2134
+   # set loadResults=False in each run_mmn_glm_analysis / run_carryover_pairwise_analysis call
+   ```
+3. Run cells sequentially. The time-resolved LME sections are parallelised with `joblib` but remain computationally intensive.
+
+### Running the Raster Plot Script
+
+```python
+# Edit configuration in plot_combined_SDF_raster_mmn.py, then:
+python plot_combined_SDF_raster_mmn.py
 ```
 
 ## Manuscript Figures
@@ -92,20 +145,4 @@ scipy
 statsmodels
 pymatreader
 joblib
-```
-
-## Usage
-
-```python
-# Set the data path in the configuration section of MMN_MSfigs.py:
-dataPath = Path('./Optimum1_ProcessedData')
-
-# Run sections interactively (recommended: Spyder, VS Code, or Jupyter)
-# Each #%% cell can be executed independently after data loading
-```
-
-### Running the Raster Plot Script
-```python
-# Edit configuration in plot_combined_SDF_raster_mmn.py, then:
-python plot_combined_SDF_raster_mmn.py
 ```
